@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LangStreet is a persistent language field for anchor-decoded street Gaussians: view-conditioned children route observations, persistent slots and anchors own the language field.">
+  <meta name="keywords" content="LangStreet, 3D Gaussian Splatting, language field, open vocabulary, street scenes, Octree-GS, 3DV 2027">
+  <meta property="og:title" content="LangStreet: Persistent Language Fields for Anchor-Decoded Street Gaussians">
+  <meta property="og:description" content="A persistent language field for anchor-decoded street Gaussians. 3DV 2027.">
+  <meta property="og:image" content="https://insait-institute.github.io/LangStreet/static/images/teaser.jpg">
+  <title>LangStreet: Persistent Language Fields for Anchor-Decoded Street Gaussians</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="icon" type="image/svg+xml" href="static/images/logo.svg">
+  <script defer src="static/js/index.js"></script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+      <h1 class="title is-1 publication-title"><img class="title-logo" src="static/images/logo.svg" alt="" aria-hidden="true"><span class="highlight">LangStreet</span>: Persistent Language Fields for Anchor-Decoded Street Gaussians</h1>
+      <a class="venue-badge" href="https://3dvconf.github.io/2027/" title="International Conference on 3D Vision 2027">
+        <img src="static/images/logos/3dv2027.jpg" alt="3DV 2027, International Conference on 3D Vision, Thessaloniki, April 6-9, 2027" width="1600" height="317"></a>
+      <div class="author-grid publication-authors">
+        <a class="author-card" href="https://runyiyang.github.io/"><img src="static/images/authors/runyi-yang.jpg" alt="Runyi Yang" width="84" height="84"><span class="author-name">Runyi Yang<sup>1</sup></span></a>
+        <a class="author-card" href="https://vision.insait.ai/people/deheng-zhang/"><img src="static/images/authors/deheng-zhang.jpg" alt="Deheng Zhang" width="84" height="84"><span class="author-name">Deheng Zhang<sup>1</sup></span></a>
+        <a class="author-card" href="https://vision.insait.ai/people/xiaoye-wang/"><img src="static/images/authors/xiaoye-wang.jpg" alt="Xiaoye Wang" width="84" height="84"><span class="author-name">Xiaoye Wang<sup>1</sup></span></a>
+        <a class="author-card" href="https://vision.insait.ai/people/mengjiao-ma/"><img src="static/images/authors/mengjiao-ma.jpg" alt="Mengjiao Ma" width="84" height="84"><span class="author-name">Mengjiao Ma<sup>1</sup></span></a>
+        <a class="author-card" href="https://ahupujr.github.io/"><img src="static/images/authors/lei-sun.jpg" alt="Lei Sun" width="84" height="84"><span class="author-name">Lei Sun<sup>1</sup></span></a>
+        <span class="author-break" aria-hidden="true"></span>
+        <a class="author-card" href="https://scholar.google.com/citations?user=N0WHQ2wAAAAJ"><img src="static/images/authors/kanzhi-wu.jpg" alt="Kanzhi Wu" width="84" height="84"><span class="author-name">Kanzhi Wu<sup>2</sup></span></a>
+        <a class="author-card" href="https://vision.insait.ai/people/ajad-chhatkuli/"><img src="static/images/authors/ajad-chhatkuli.jpg" alt="Ajad Chhatkuli" width="84" height="84"><span class="author-name">Ajad Chhatkuli<sup>1</sup></span></a>
+        <a class="author-card" href="https://vision.insait.ai/people/luc-van-gool/"><img src="static/images/authors/luc-van-gool.jpg" alt="Luc Van Gool" width="84" height="84"><span class="author-name">Luc Van Gool<sup>1</sup></span></a>
+        <a class="author-card" href="https://vision.insait.ai/people/danda-paudel/"><img src="static/images/authors/danda-paudel.jpg" alt="Danda Pani Paudel" width="84" height="84"><span class="author-name">Danda Pani Paudel<sup>1</sup></span></a>
+      </div>
+      <div class="is-size-6 publication-authors">
+        <span class="author-block"><sup>1</sup>INSAIT, Sofia University &ldquo;St. Kliment Ohridski&rdquo;</span>
+        <span class="author-block"><sup>2</sup>vivo Mobile Communication Co., Ltd.</span>
+      </div>
+      <div class="inst-logos">
+        <a href="https://insait.ai/"><img src="static/images/logos/insait.png" alt="INSAIT"></a>
+        <a href="https://www.vivo.com/"><img class="vivo" src="static/images/logos/vivo.svg" alt="vivo"></a>
+      </div>
+      <div class="publication-links">
+        <span class="link-block"><a href="https://arxiv.org/pdf/2609.11616" class="button is-normal is-rounded is-dark">
+          <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span></a></span>
+        <span class="link-block"><a href="https://arxiv.org/abs/2609.11616" class="button is-normal is-rounded is-dark">
+          <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span></a></span>
+        <span class="link-block"><a href="https://github.com/insait-institute/LangStreet" class="button is-normal is-rounded is-dark">
+          <span class="icon"><i class="fab fa-github"></i></span><span>Code</span></a></span>
+        <span class="link-block"><a href="https://huggingface.co/datasets/INSAIT-Institute/LangStreet" class="button is-normal is-rounded is-dark">
+          <span class="icon"><img class="hf-icon" src="static/images/logos/hf.svg" alt=""></span><span>Hugging Face</span></a></span>
+      </div>
+      <div class="tldr"><span class="tldr-label">TL;DR</span>
+        <p>In anchor-decoded street Gaussians the rendered children change with the camera, so they cannot own semantics.
+        LangStreet lets them <b>route</b> 2D observations to persistent slots and anchors, which <b>own</b> the language field.
+        LangStreet&nbsp;(base) nearly matches the full-slot field with far less feature storage, without scene-specific
+        semantic optimization or scene labels.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="abstract">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Abstract</h2>
+    <div class="teaser abstract-teaser">
+      <img src="static/images/teaser.jpg" alt="LangStreet teaser: RGB observation, language-feature field, text queries, method comparison and accuracy-storage trade-off" loading="eager">
+    </div>
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <div class="content has-text-justified">
+          <p>Language Gaussian fields implicitly assume that the primitive carrying semantics remains identifiable across views.
+          This assumption breaks in scalable anchor-decoded representations, where persistent anchors generate view-conditioned
+          child Gaussians whose geometry and appearance vary with the camera. We introduce <b>LangStreet</b>, a persistent
+          language field for such structured Gaussian scenes. Our key idea is <i>semantic ownership</i>: transient children route
+          observations, while persistent decoder slots and their parent anchors own the language field. We use alpha-compositing
+          responsibilities to accumulate additive directional evidence at slots; these statistics marginalize exactly to anchors.
+          We then complete weakly supported slots with anchor-aligned evidence while preserving the anchor direction, and represent
+          slot detail through low-rank residuals in anchor-relative semantic coordinates.</p>
+          <p>Our primary model, LangStreet&nbsp;(base), stores anchor features together with compact slot residuals.
+          LangStreet&nbsp;(light) retains only anchor features, whereas LangStreet&nbsp;(max) stores the full-dimensional completed
+          slot features explicitly. Without scene-specific semantic optimization, LangStreet&nbsp;(base) nearly matches
+          LangStreet&nbsp;(max) across KITTI-360, vKITTI2, and Waymo. On KITTI-360, it achieves 34.19 2D mIoU with a 2.72&nbsp;GiB
+          effective feature footprint, compared with 34.20 mIoU and 12.90&nbsp;GiB for LangStreet&nbsp;(max). The same
+          accuracy&ndash;storage trend holds on vKITTI2 and Waymo.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="num">34.19</div><div class="lbl">2D mIoU on KITTI-360, base (max: 34.20)</div></div>
+          <div class="stat"><div class="num">2.72 GiB</div><div class="lbl">feature payload, base (max: 12.90 GiB)</div></div>
+          <div class="stat"><div class="num">20.62</div><div class="lbl">3D mIoU on KITTI-360, base</div></div>
+          <div class="stat"><div class="num">4.8&times;</div><div class="lbl">smaller payload than max on Waymo, within 0.02 mIoU</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Open-vocabulary queries</h2>
+    <p class="subtitle-note has-text-centered" style="margin-bottom:1rem">The field stores vision&ndash;language embeddings, not
+      class logits, so it can be scored against new text queries without rebuilding the 3D representation.</p>
+    <div class="figure"><img src="static/images/supp_openvocab_verified.jpg" alt="Selected open-vocabulary localization examples" loading="lazy"></div>
+    <p class="figure-caption">Selected open-vocabulary localization examples. Red overlays indicate selected regions; insets
+      enlarge small structures.</p>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Semantic ownership</h2>
+    <div class="content has-text-justified">
+      <p>Conventional language Gaussian fields attach semantics to stored Gaussians whose indices stay valid across views.
+      Anchor-decoded models store persistent anchors and indexed decoder slots, but instantiate child Gaussians whose geometry
+      and activity vary with the camera. A child can route an observation through the renderer, but it cannot own persistent
+      semantics. LangStreet treats the slot as the finest persistent address and its anchor as a coarser parent.</p>
+    </div>
+    <div class="figure"><img src="static/images/ownership.jpg" alt="Semantic ownership in view-conditioned splats" loading="lazy" style="max-width:820px;display:block;margin:0 auto"></div>
+    <p class="figure-caption">(a) Persistent Gaussians can own language directly. (b) Anchor decoders generate view-conditioned
+      children without persistent addresses. (c) LangStreet uses children to route observations to persistent slots, whose
+      evidence aggregates to anchors.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Method</h2>
+    <div class="steps">
+      <div class="step"><h3>1. Renderer-routed additive evidence</h3>
+        <p>Compositing responsibilities route 2D SAM&nbsp;3 / SigLIP&nbsp;2 observations to persistent slots. The unnormalized
+        statistics are additive, so they sum exactly to the anchor marginal.</p></div>
+      <div class="step"><h3>2. Direction-preserving completion</h3>
+        <p>Weakly supported slots receive anchor-aligned evidence, allocated by sibling agreement and target-slot support.
+        The anchor direction is preserved.</p></div>
+      <div class="step"><h3>3. Anchor-relative coding</h3>
+        <p>Each anchor is a local semantic origin. Slots store low-rank residual codes in a shared basis, which gives the
+        compact LangStreet&nbsp;(base).</p></div>
+    </div>
+    <div class="figure"><img src="static/images/method.jpg" alt="LangStreet overview" loading="lazy"></div>
+    <p class="figure-caption">(a) A frozen anchor-decoded reconstruction keeps persistent anchor&ndash;slot addresses while
+      instantiating view-conditioned child Gaussians. (b) Their compositing responsibilities route 2D observations to additive
+      slot evidence, which sums exactly to the anchor marginal. (c) Anchor-aligned completion recovers weakly supported slots,
+      and anchor-relative residual coding yields LangStreet&nbsp;(base), next to anchor-only light and full-slot max.
+      (d) A fixed SAM&nbsp;3 / SigLIP&nbsp;2 engine extracts the 2D language observations.</p>
+    <div class="columns is-centered" style="margin-top:1.2rem">
+      <div class="column is-three-quarters">
+        <div class="table-title">Three variants of the same evidence</div>
+        <div class="table-wrap"><table class="table results is-narrow">
+          <thead><tr><th>Variant</th><th>Stores</th><th>Dominant payload</th></tr></thead>
+          <tbody><tr><td>LangStreet (light)</td><td>one feature per anchor</td><td><i>N&middot;D</i></td></tr>
+          <tr class="ours"><td>LangStreet (base)</td><td>anchor features + rank-<i>r</i> slot codes + basis</td><td><i>N&middot;D + N&middot;K&middot;r + D&middot;r</i></td></tr>
+          <tr><td>LangStreet (max)</td><td>every completed slot feature</td><td><i>N&middot;K&middot;D</i></td></tr></tbody>
+        </table></div>
+        <p class="figure-caption"><i>N</i> anchors, <i>K</i> slots per anchor, feature dimension <i>D</i>, code rank <i>r</i>
+          (<i>K</i>&nbsp;=&nbsp;10, <i>D</i>&nbsp;=&nbsp;1152, <i>r</i>&nbsp;=&nbsp;128 in the paper).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Qualitative results</h2>
+    <p class="subtitle-note has-text-centered" style="margin-bottom:1rem">RGB, ground truth, matched baselines and
+      LangStreet&nbsp;(base) on representative frames. All methods share the same reconstruction and 2D observations.</p>
+    <div class="figure"><img src="static/images/quali_kitti_vkitti.jpg" alt="Qualitative segmentation results on KITTI-360 and vKITTI2" loading="lazy"></div>
+    <p class="figure-caption">KITTI-360 and vKITTI2.</p>
+    <div class="figure" style="margin-top:1.5rem"><img src="static/images/quali_waymo.jpg" alt="Qualitative segmentation results on Waymo" loading="lazy"></div>
+    <p class="figure-caption">Waymo.</p>
+    <div class="figure" style="margin-top:1.5rem"><img src="static/images/supp_methods_kitti360.jpg" alt="Method comparisons on KITTI-360" loading="lazy"></div>
+    <div class="figure" style="margin-top:0.4rem"><img src="static/images/supp_methods_vkitti.jpg" alt="Method comparisons on vKITTI2" loading="lazy"></div>
+    <p class="figure-caption">Method comparisons on KITTI-360 (top) and vKITTI2 (bottom): RGB, ground truth, the two strongest
+      baselines by 2D mIoU, and ours (max).</p>
+    <div class="figure" style="margin-top:1.5rem"><img src="static/images/supp_waymo_segments.jpg" alt="Closed-set prediction on Waymo" loading="lazy"></div>
+    <p class="figure-caption">Closed-set prediction on Waymo, four day-time segments, two held-out test views each: RGB beside
+      the prediction rendered from the light field.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">What the field stores</h2>
+    <p class="subtitle-note has-text-centered" style="margin-bottom:1rem">PCA visualizations of the stored features; a shared
+      projection is used within each scene.</p>
+    <div class="figure"><img src="static/images/tier_pca.jpg" alt="PCA visualizations of light, base and max features" loading="lazy"></div>
+    <p class="figure-caption">Base preserves the fine-grained structure of max, while light exhibits anchor-level smoothing.</p>
+    <div class="figure" style="margin-top:1.5rem"><img src="static/images/supp_tier_pca.jpg" alt="Feature-field PCA across light, base and max" loading="lazy"></div>
+    <p class="figure-caption">Feature-field PCA across light, base and max. Within each row, the same basis and display range
+      are used. Base preserves the sub-anchor variation of max, while light retains the broad partition but smooths local detail.</p>
+    <div class="figure" style="margin-top:1.5rem"><img src="static/images/supp_tiers_kitti360.jpg" alt="Light, base and max predictions on KITTI-360" loading="lazy"></div>
+    <div class="figure" style="margin-top:0.4rem"><img src="static/images/supp_tiers_vkitti.jpg" alt="Light, base and max predictions on vKITTI2" loading="lazy"></div>
+    <p class="figure-caption">Light, base and max on KITTI-360 (top) and vKITTI2 (bottom), five evenly spaced annotated frames
+      each. Base tracks max closely, while light smooths sub-anchor detail.</p>
+    <div class="figure" style="margin-top:1.5rem"><img src="static/images/granularity.jpg" alt="Granularity beyond the benchmark taxonomy" loading="lazy"></div>
+    <p class="figure-caption">Granularity beyond the benchmark taxonomy: the 17-class mask merges distinct surfaces, while a
+      label-free PCA projection retains finer local structure.</p>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Quantitative results</h2>
+    <p class="subtitle-note has-text-centered" style="margin-bottom:1rem">Controlled comparison: all methods share reconstruction,
+      observations, prompts, renderer and evaluator. Baseline rows are matched adaptations of each estimation principle, not
+      end-to-end reproductions of the original systems.</p>
+    <div class="columns is-multiline is-centered">
+      <div class="column is-full">
+        <div class="table-title">KITTI-360 (eight street windows)</div>
+        <div class="table-wrap"><table class="table results is-narrow">
+          <thead><tr><th>Method</th><th>PSNR&uarr;</th><th>2D mIoU&uarr;</th><th>3D mIoU&uarr;</th><th>Build&darr;</th><th>Payload&darr;</th><th>FPS&uarr;</th></tr></thead>
+          <tbody><tr><td>Image Teacher (SAM3)</td><td>&ndash;</td><td>32.91</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+          <tr><td>LangSplat (anchor)</td><td>20.28</td><td>30.26</td><td>12.28</td><td>506.6 s</td><td class="best">1.29 GiB</td><td class="best">861</td></tr>
+          <tr><td>Feature 3DGS</td><td>20.28</td><td class="best">34.20</td><td>16.29</td><td>124.0 s</td><td>12.90 GiB</td><td>137</td></tr>
+          <tr><td>OccamLGS</td><td>20.28</td><td>33.33</td><td>15.28</td><td class="best">13.3 s</td><td>12.90 GiB</td><td>137</td></tr>
+          <tr><td>LUDVIG</td><td>20.28</td><td>33.27</td><td>16.27</td><td>235.0 s</td><td>12.90 GiB</td><td>137</td></tr>
+          <tr><td>SFS</td><td>20.28</td><td>33.64</td><td>13.67</td><td>153.9 min</td><td>12.90 GiB</td><td>137</td></tr>
+          <tr><td>VALA</td><td>20.28</td><td>33.64</td><td>15.75</td><td>95.3 min</td><td>12.90 GiB</td><td>137</td></tr>
+          <tr class="ours"><td>LangStreet (light)</td><td>20.28</td><td>33.70</td><td>17.63</td><td class="second">95.3 s</td><td class="best">1.29 GiB</td><td class="second">860</td></tr>
+          <tr class="ours"><td>LangStreet (base)</td><td>20.28</td><td class="second">34.19</td><td class="best">20.62</td><td>22.3 min</td><td class="second">2.72 GiB</td><td>145</td></tr>
+          <tr class="ours"><td>LangStreet (max)</td><td>20.28</td><td class="best">34.20</td><td class="second">20.56</td><td>154.6 s</td><td>12.90 GiB</td><td>137</td></tr></tbody>
+        </table></div>
+      </div>
+      <div class="column is-full">
+        <div class="table-title">Virtual KITTI 2 (five clones)</div>
+        <div class="table-wrap"><table class="table results is-narrow">
+          <thead><tr><th>Method</th><th>PSNR&uarr;</th><th>2D mIoU&uarr;</th><th>3D mIoU&uarr;</th><th>Build&darr;</th><th>Payload&darr;</th><th>FPS&uarr;</th></tr></thead>
+          <tbody><tr><td>Image Teacher (SAM3)</td><td>&ndash;</td><td>42.69</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+          <tr><td>LangSplat (anchor)</td><td>20.94</td><td>31.82</td><td>10.59</td><td>12.6 min</td><td class="best">0.57 GiB</td><td class="best">1261</td></tr>
+          <tr><td>Feature 3DGS</td><td>20.94</td><td class="second">42.86</td><td>22.32</td><td class="second">153.2 s</td><td>5.69 GiB</td><td>372</td></tr>
+          <tr><td>OccamLGS</td><td>20.94</td><td>41.78</td><td>22.10</td><td class="best">17.5 s</td><td>5.69 GiB</td><td>371</td></tr>
+          <tr><td>LUDVIG</td><td>20.94</td><td>41.39</td><td>22.71</td><td>174.8 s</td><td>5.69 GiB</td><td>372</td></tr>
+          <tr><td>SFS</td><td>20.94</td><td>42.67</td><td>18.38</td><td>187.3 min</td><td>5.69 GiB</td><td>372</td></tr>
+          <tr><td>VALA</td><td>20.94</td><td>42.37</td><td>21.96</td><td>95.3 min</td><td>5.69 GiB</td><td>371</td></tr>
+          <tr class="ours"><td>LangStreet (light)</td><td>20.94</td><td>42.58</td><td>22.70</td><td>238.6 s</td><td class="best">0.57 GiB</td><td class="second">1258</td></tr>
+          <tr class="ours"><td>LangStreet (base)</td><td>20.94</td><td class="best">42.87</td><td class="second">25.25</td><td>281.0 s</td><td class="second">1.20 GiB</td><td>372</td></tr>
+          <tr class="ours"><td>LangStreet (max)</td><td>20.94</td><td class="best">42.87</td><td class="best">25.30</td><td>165.4 s</td><td>5.69 GiB</td><td>371</td></tr></tbody>
+        </table></div>
+      </div>
+      <div class="column is-full">
+        <div class="table-title">Waymo (eleven segments)</div>
+        <div class="table-wrap"><table class="table results is-narrow">
+          <thead><tr><th>Method</th><th>PSNR&uarr;</th><th>2D mIoU&uarr;</th><th>Build&darr;</th><th>Payload&darr;</th><th>FPS&uarr;</th></tr></thead>
+          <tbody><tr><td>Image Teacher (SAM3)</td><td>&ndash;</td><td>15.55</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+          <tr><td>LangSplat (anchor)</td><td>27.67</td><td>7.95</td><td>17.0 min</td><td class="best">1.10 GiB</td><td class="best">872</td></tr>
+          <tr><td>Feature 3DGS</td><td>27.67</td><td class="best">16.27</td><td>147.9 s</td><td>11.04 GiB</td><td>144</td></tr>
+          <tr><td>OccamLGS</td><td>27.67</td><td>15.39</td><td class="best">140.8 s</td><td>11.04 GiB</td><td>144</td></tr>
+          <tr><td>SFS</td><td>27.67</td><td>14.06</td><td>349.6 min</td><td>11.04 GiB</td><td>144</td></tr>
+          <tr><td>VALA</td><td>27.67</td><td>16.06</td><td>180.1 min</td><td>11.04 GiB</td><td>144</td></tr>
+          <tr class="ours"><td>LangStreet (light)</td><td>27.67</td><td>16.14</td><td class="second">147.8 s</td><td class="best">1.10 GiB</td><td class="second">866</td></tr>
+          <tr class="ours"><td>LangStreet (base)</td><td>27.67</td><td class="second">16.25</td><td>795.5 s</td><td class="second">2.32 GiB</td><td>144</td></tr>
+          <tr class="ours"><td>LangStreet (max)</td><td>27.67</td><td class="best">16.27</td><td>168.3 s</td><td>11.04 GiB</td><td>144</td></tr></tbody>
+        </table></div>
+      </div>
+    </div>
+    <p class="figure-caption">Red bold and blue underlined mark the best and second-best comparable results. Build is the
+      incremental field construction after reconstruction and 2D preprocessing. Payload counts the stored FP16 semantic
+      variables. Image Teacher accesses the target image and is a privileged reference, not a persistent 3D field.</p>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">BibTeX <button class="button is-small is-rounded" id="copy-bibtex" style="vertical-align:middle">Copy</button></h2>
+    <pre class="bibtex"><code id="bibtex">@inproceedings{yang2027langstreet,
+  title     = {LangStreet: Persistent Language Fields for Anchor-Decoded Street Gaussians},
+  author    = {Yang, Runyi and Zhang, Deheng and Wang, Xiaoye and Ma, Mengjiao and Sun, Lei and Wu, Kanzhi and Chhatkuli, Ajad and Van Gool, Luc and Paudel, Danda Pani},
+  booktitle = {International Conference on 3D Vision (3DV)},
+  year      = {2027}
+}</code></pre>
+  </div>
+</section>
+
+<section class="section alt" id="acknowledgements">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">Acknowledgements</h2>
+    <p>We thank the authors of
+      <a href="https://github.com/graphdeco-inria/gaussian-splatting">3D Gaussian Splatting</a>,
+      <a href="https://github.com/city-super/Scaffold-GS">Scaffold-GS</a>,
+      <a href="https://github.com/city-super/Octree-GS">Octree-GS</a>,
+      <a href="https://github.com/nerfstudio-project/gsplat">gsplat</a>,
+      <a href="https://github.com/facebookresearch/sam3">SAM&nbsp;3</a> and SigLIP&nbsp;2
+      for releasing their code and models.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container is-max-desktop has-text-centered">
+    <p>The layout of this page follows the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies project page</a>
+    (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</p>
+  </div>
+</footer>
+
+</body>
+</html>
