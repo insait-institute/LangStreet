@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.venv/
+build/
+
+# artefacts live outside the repository
+outputs/
+checkpoints/*
+!checkpoints/README.md
+data/
+logs/
+wandb/
+*.pth
+*.ply
+*.npz
+*.npy
+events.out.tfevents.*

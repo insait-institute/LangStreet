@@ -1,0 +1,42 @@
+MIT License
+
+Copyright (c) 2026 the LangStreet authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+SCOPE: inherited components
+--------------------------------------------------------------------------------
+
+The MIT terms above cover the LangStreet contributions in this repository:
+
+    lang/  tools/  configs/
+
+They do NOT cover the reconstruction code this repository inherits from 3D
+Gaussian Splatting (Inria / Max Planck Institut für Informatik) by way of
+Scaffold-GS and Octree-GS. Those files retain their original license,
+reproduced in LICENSE-gaussian-splatting.md, which permits research and
+evaluation use only:
+
+    train.py  render.py  metrics.py
+    arguments/  gaussian_renderer/  scene/  utils/
+
+Because the language field is built on top of that reconstruction code, using
+this repository as a whole is governed by the stricter inherited terms. Only
+the LangStreet components listed above may be reused under MIT independently.

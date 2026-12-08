@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "If you use LangStreet in your research, please cite our 3DV 2027 paper."
+title: "LangStreet: Persistent Language Fields for Anchor-Decoded Street Gaussians"
+type: software
+version: 1.0.0
+date-released: 2026-12-08
+url: "https://insait-institute.github.io/LangStreet/"
+repository-code: "https://github.com/insait-institute/LangStreet"
+authors:
+  - family-names: Yang
+    given-names: Runyi
+  - family-names: Zhang
+    given-names: Deheng
+  - family-names: Wang
+    given-names: Xiaoye
+  - family-names: Ma
+    given-names: Mengjiao
+  - family-names: Sun
+    given-names: Lei
+  - family-names: Wu
+    given-names: Kanzhi
+  - family-names: Chhatkuli
+    given-names: Ajad
+  - family-names: Van Gool
+    given-names: Luc
+  - family-names: Paudel
+    given-names: Danda Pani
+preferred-citation:
+  type: conference-paper
+  title: "LangStreet: Persistent Language Fields for Anchor-Decoded Street Gaussians"
+  authors:
+    - family-names: Yang
+      given-names: Runyi
+    - family-names: Zhang
+      given-names: Deheng
+    - family-names: Wang
+      given-names: Xiaoye
+    - family-names: Ma
+      given-names: Mengjiao
+    - family-names: Sun
+      given-names: Lei
+    - family-names: Wu
+      given-names: Kanzhi
+    - family-names: Chhatkuli
+      given-names: Ajad
+    - family-names: Van Gool
+      given-names: Luc
+    - family-names: Paudel
+      given-names: Danda Pani
+  collection-title: "International Conference on 3D Vision (3DV)"
+  year: 2027
