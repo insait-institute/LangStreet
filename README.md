@@ -5,6 +5,12 @@
 <h3><em>Persistent Language Fields for Anchor-Decoded Street Gaussians</em></h3>
 
 <p>
+  <a href="https://3dvconf.github.io/2027/">
+    <img src="assets/logos/3dv2027.jpg" width="440" alt="3DV 2027, International Conference on 3D Vision, Thessaloniki, April 6-9, 2027">
+  </a>
+</p>
+
+<p>
   <a href="https://arxiv.org/abs/2609.11616">
     <img src="https://img.shields.io/badge/Paper-3DV%202027-b31b1b.svg?style=flat-square" alt="Paper">
   </a>
@@ -36,6 +42,15 @@
 <p>
   <sup>1</sup>INSAIT, Sofia University "St. Kliment Ohridski" &nbsp;
   <sup>2</sup>vivo Mobile Communication Co., Ltd.
+</p>
+
+<p>
+  <a href="https://insait.ai/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/logos/insait-dark.png">
+      <img src="assets/logos/insait-light.png" height="56" alt="INSAIT">
+    </picture>
+  </a>
 </p>
 
 <img src="assets/teaser.jpg" width="96%" alt="LangStreet teaser">
