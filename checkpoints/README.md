@@ -4,6 +4,7 @@ The released reconstructions and language fields go here. `tools/download_checkp
 ```bash
 python tools/download_checkpoints.py --dataset kitti360 --data-root <kitti360>/city_format
 python tools/download_checkpoints.py --dataset vkitti2  --data-root <vkitti2>/city_format
+python tools/download_checkpoints.py --dataset waymo    --data-root <waymo>/city_format
 ```
 
 ```
@@ -16,9 +17,12 @@ checkpoints/
 │   │   ├── lang_feat/iteration_200000/    # light.pth, base.pth
 │   │   └── text_embeds.npz
 │   └── ...                                # 8 street windows
-└── vkitti2/
-    ├── scene01/
-    └── ...                                # 5 clone scenes
+├── vkitti2/
+│   ├── scene01/
+│   └── ...                                # 5 clone scenes
+└── waymo/
+    ├── 003/
+    └── ...                                # 11 segments
 ```
 
 Each unit folder is a model directory: pass it with `-m` to `render.py`, `metrics.py` and every script in `lang/`.
