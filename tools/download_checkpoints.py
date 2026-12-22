@@ -4,6 +4,7 @@
 
     python tools/download_checkpoints.py --dataset kitti360 --data-root <kitti360>/city_format
     python tools/download_checkpoints.py --dataset vkitti2  --data-root <vkitti2>/city_format --units scene01
+    python tools/download_checkpoints.py --dataset waymo    --data-root <waymo>/city_format
 
 Each unit lands in ``<out>/<dataset>/<unit>/`` and is a model directory for
 every script that takes ``-m``:
@@ -16,18 +17,21 @@ every script that takes ``-m``:
 
 ``--data-root`` is the directory holding the converted scenes (see the README);
 it replaces ``<DATA_ROOT>`` in the downloaded ``config.yaml``. Files are checked
-against the SHA-256 list of the release, and files that are already complete
-are not downloaded again.
+against the hashes listed by the Hugging Face repository, and files that are
+already complete are not downloaded again.
 """
 import argparse
 import hashlib
+import json
 import shutil
 import urllib.request
 from pathlib import Path
 
 from make_config import UNITS
 
-REPO = "https://huggingface.co/datasets/INSAIT-Institute/LangStreet/resolve/main"
+HUB = "https://huggingface.co"
+NAME = "datasets/INSAIT-Institute/LangStreet"
+REPO = f"{HUB}/{NAME}/resolve/main"
 ITERATION = 200000
 RECONSTRUCTION = ["config.yaml",
                   f"splat/iteration_{ITERATION}/splat.ply",
@@ -38,15 +42,33 @@ RECONSTRUCTION = ["config.yaml",
 FIELDS = [f"lang_feat/iteration_{ITERATION}/light.pth",
           f"lang_feat/iteration_{ITERATION}/base.pth",
           "text_embeds.npz"]
-RELEASED = ("kitti360", "vkitti2")
+RELEASED = ("kitti360", "vkitti2", "waymo")
 
 
-def sha256(path: Path) -> str:
-    digest = hashlib.sha256()
+def listed(prefix: str) -> dict:
+    """Hash of every file under ``prefix`` as the repository lists it.
+
+    Large files are stored with their SHA-256, small ones with their git blob id.
+    """
+    hashes, url = {}, f"{HUB}/api/{NAME}/tree/main/{prefix}?recursive=true"
+    while url:
+        with urllib.request.urlopen(url) as response:
+            for entry in json.load(response):
+                if entry["type"] == "file":
+                    lfs = entry.get("lfs")
+                    hashes[entry["path"]] = ("sha256", lfs["oid"]) if lfs else ("git", entry["oid"])
+            link = response.headers.get("Link", "")
+        url = link[link.find("<") + 1:link.find(">")] if 'rel="next"' in link else None
+    return hashes
+
+
+def matches(path: Path, expected) -> bool:
+    kind, value = expected
+    digest = hashlib.sha256() if kind == "sha256" else hashlib.sha1(b"blob %d\0" % path.stat().st_size)
     with open(path, "rb") as f:
         for block in iter(lambda: f.read(1 << 20), b""):
             digest.update(block)
-    return digest.hexdigest()
+    return digest.hexdigest() == value
 
 
 def fetch(url: str, path: Path):
@@ -74,19 +96,17 @@ def main():
     if unknown:
         raise SystemExit(f"unknown {args.dataset} units {unknown}; choose from {UNITS[args.dataset]}")
 
-    with urllib.request.urlopen(f"{REPO}/SHA256SUMS") as response:
-        sums = dict(reversed(line.split()) for line in response.read().decode().splitlines() if line)
-
     files = RECONSTRUCTION + ([] if args.reconstruction_only else FIELDS)
     for unit in units:
         model = args.out / args.dataset / unit
+        sums = listed(f"{args.dataset}/{unit}")
         for name in files:
             key = f"{args.dataset}/{unit}/{name}"
             target = model / (name + ".template" if name == "config.yaml" else name)
-            if not (target.exists() and sha256(target) == sums[key]):
+            if not (target.exists() and matches(target, sums[key])):
                 print(f"  {key}", flush=True)
                 fetch(f"{REPO}/{key}", target)
-                if sha256(target) != sums[key]:
+                if not matches(target, sums[key]):
                     raise SystemExit(f"checksum mismatch: {key}")
         template = model / "config.yaml.template"
         (model / "config.yaml").write_text(

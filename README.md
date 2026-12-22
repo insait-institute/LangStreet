@@ -225,21 +225,23 @@ python tools/extract_waymo_seg_gt.py --segment 003 --raw-dir <waymo>/raw \
 
 ## 🔖 Checkpoints
 
-The reconstructions behind the KITTI-360 and Virtual KITTI 2 tables of the paper and their LangStreet (light) and
-(base) language fields are on [Hugging Face](https://huggingface.co/datasets/INSAIT-Institute/LangStreet). Each unit was downloaded again and evaluated with this code;
-per-unit results and SHA-256 checksums are in [`CHECKPOINTS.md`](CHECKPOINTS.md).
+The reconstructions behind the KITTI-360, Virtual KITTI 2 and Waymo tables of the paper and their LangStreet (light) and
+(base) language fields are on [Hugging Face](https://huggingface.co/datasets/INSAIT-Institute/LangStreet). Each KITTI-360 and Virtual KITTI 2 unit was downloaded again and
+evaluated with this code; per-unit results are in [`CHECKPOINTS.md`](CHECKPOINTS.md).
 
 | Dataset | Units | Config | Paper table | PSNR | 2D / 3D mIoU, LangStreet (base) | Download |
 |:--------|:------|:-------|:-----------:|:----:|:-------------------------------:|:--------:|
 | KITTI-360 | 8 street windows | [`configs/kitti360_mcmc_200k.yaml`](configs/kitti360_mcmc_200k.yaml) | Table 1a | 20.28 | 34.17 / 20.59 | [kitti360/](https://huggingface.co/datasets/INSAIT-Institute/LangStreet/tree/main/kitti360) |
 | Virtual KITTI 2 | 5 `clone` scenes | [`configs/vkitti2_200k.yaml`](configs/vkitti2_200k.yaml) | Table 1b | 20.94 | 42.91 / 25.35 | [vkitti2/](https://huggingface.co/datasets/INSAIT-Institute/LangStreet/tree/main/vkitti2) |
+| Waymo | 11 segments | [`configs/waymo_200k.yaml`](configs/waymo_200k.yaml) | Table 2 | 27.67 | 16.25 / – | [waymo/](https://huggingface.co/datasets/INSAIT-Institute/LangStreet/tree/main/waymo) |
 
 ```bash
 python tools/download_checkpoints.py --dataset kitti360 --data-root <kitti360>/city_format
 python tools/download_checkpoints.py --dataset vkitti2  --data-root <vkitti2>/city_format
+python tools/download_checkpoints.py --dataset waymo    --data-root <waymo>/city_format
 ```
 
-The script downloads to `checkpoints/<dataset>/<unit>/`, checks every file against the release checksums and fills
+The script downloads to `checkpoints/<dataset>/<unit>/`, checks every file against the hashes listed by the repository and fills
 the data path in `config.yaml`. Each unit is then a `<model>` directory that is ready for inference:
 
 ```bash
@@ -259,7 +261,7 @@ checkpoints/<dataset>/<unit>/
 
 File formats are described on the [dataset card](https://huggingface.co/datasets/INSAIT-Institute/LangStreet). LangStreet (max) is 5 to 10 times larger than (base) and is
 not stored; build it as described under Language Field. Add `--reconstruction-only` to skip the fields. The Waymo
-reconstructions are not part of the release; train them as described under Training.
+units hold the fields of the paper and were not evaluated again after the upload.
 
 ---
 

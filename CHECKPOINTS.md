@@ -1,9 +1,8 @@
 # LangStreet checkpoints
 
-The release contains the reconstructions behind the KITTI-360 and Virtual KITTI 2 tables of the 3DV 2027 paper and
-their language fields: 8 KITTI-360 street windows and the 5 Virtual KITTI 2 `clone` scenes. They are hosted on
-[Hugging Face](https://huggingface.co/datasets/INSAIT-Institute/LangStreet). The Waymo reconstructions are not part of the release; train them with
-[`configs/waymo_200k.yaml`](configs/waymo_200k.yaml).
+The release contains the reconstructions behind the KITTI-360, Virtual KITTI 2 and Waymo tables of the 3DV 2027 paper
+and their language fields: 8 KITTI-360 street windows, the 5 Virtual KITTI 2 `clone` scenes and 11 Waymo segments.
+They are hosted on [Hugging Face](https://huggingface.co/datasets/INSAIT-Institute/LangStreet).
 
 Each unit holds
 
@@ -15,7 +14,7 @@ Each unit holds
 
 LangStreet (max) is 5 to 10 times larger than (base) and is not stored.
 
-The results below were produced from a fresh download with
+The KITTI-360 and Virtual KITTI 2 results below were produced from a fresh download with
 
 ```bash
 python tools/download_checkpoints.py --dataset <dataset> --data-root <DATA_ROOT>
@@ -63,9 +62,35 @@ Mean over the units; mIoU is listed as LangStreet (light) / (base).
 | [`scene18`](https://huggingface.co/datasets/INSAIT-Institute/LangStreet/tree/main/vkitti2/scene18) | 461,431 | 19.55 | 0.642 | 0.427 | 69.31 / 69.69 | 30.27 / 35.09 |
 | [`scene20`](https://huggingface.co/datasets/INSAIT-Institute/LangStreet/tree/main/vkitti2/scene20) | 91,622 | 17.28 | 0.652 | 0.488 | 31.91 / 33.05 | 2.74 / 6.87 |
 
+## Waymo (Table 2)
+
+The Waymo units hold the fields of the paper: `light.pth` stores the paper's anchor features unchanged, and `base.pth`
+is the paper's completed field coded with `fit_codes` (mean cosine similarity to the paper's field at least 0.9998 on
+every unit). They were not evaluated again after the upload, so the values below are those of the paper. mIoU is the
+2D mIoU of LangStreet (light) / (base); Waymo has no 3D evaluation.
+
+| | PSNR | 2D mIoU |
+|:--|:-:|:-:|
+| Paper | 27.67 | 16.14 / 16.25 |
+
+| Unit | Anchors | PSNR | SSIM | LPIPS | 2D mIoU |
+|:--|--:|:-:|:-:|:-:|:-:|
+| [`003`](https://huggingface.co/datasets/INSAIT-Institute/LangStreet/tree/main/waymo/003) | 580,608 | 24.87 | 0.809 | 0.367 | 20.84 / 20.97 |
+| [`005`](https://huggingface.co/datasets/INSAIT-Institute/LangStreet/tree/main/waymo/005) | 102,345 | 22.14 | 0.790 | 0.475 | 13.55 / 14.37 |
+| [`006`](https://huggingface.co/datasets/INSAIT-Institute/LangStreet/tree/main/waymo/006) | 284,372 | 25.58 | 0.834 | 0.410 | 18.74 / 19.07 |
+| [`007`](https://huggingface.co/datasets/INSAIT-Institute/LangStreet/tree/main/waymo/007) | 157,354 | 30.46 | 0.749 | 0.424 | 13.81 / 13.87 |
+| [`008`](https://huggingface.co/datasets/INSAIT-Institute/LangStreet/tree/main/waymo/008) | 1,214,522 | 31.63 | 0.900 | 0.178 | 16.60 / 15.64 |
+| [`009`](https://huggingface.co/datasets/INSAIT-Institute/LangStreet/tree/main/waymo/009) | 597,018 | 23.99 | 0.763 | 0.458 | 25.42 / 25.75 |
+| [`010`](https://huggingface.co/datasets/INSAIT-Institute/LangStreet/tree/main/waymo/010) | 210,396 | 29.87 | 0.718 | 0.446 | 11.83 / 12.15 |
+| [`011`](https://huggingface.co/datasets/INSAIT-Institute/LangStreet/tree/main/waymo/011) | 95,666 | 26.74 | 0.899 | 0.381 | 12.83 / 13.00 |
+| [`012`](https://huggingface.co/datasets/INSAIT-Institute/LangStreet/tree/main/waymo/012) | 113,041 | 29.24 | 0.738 | 0.423 | 4.62 / 4.59 |
+| [`013`](https://huggingface.co/datasets/INSAIT-Institute/LangStreet/tree/main/waymo/013) | 1,282,809 | 30.54 | 0.895 | 0.216 | 20.65 / 20.73 |
+| [`014`](https://huggingface.co/datasets/INSAIT-Institute/LangStreet/tree/main/waymo/014) | 1,005,746 | 29.34 | 0.890 | 0.254 | 18.62 / 18.67 |
+
 ## Checksums
 
-`SHA256SUMS` in the Hugging Face repository lists every file; `tools/download_checkpoints.py` checks them.
+SHA-256 of the reconstruction and field files of the KITTI-360 and Virtual KITTI 2 units. `tools/download_checkpoints.py`
+checks every downloaded file against the hashes listed by the Hugging Face repository.
 
 | File | SHA-256 |
 |:--|:--|
